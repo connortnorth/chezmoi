@@ -73,13 +73,15 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Aliases
 alias pt='periodic-table-cli'
 alias c='clear'
-alias l='exit'
+alias {l,q}='exit'
 alias ch='chezmoi'
 alias py='python3'
 hash -d wps=/home/conman/wallpapers
 alias rwp='wp r'
 alias ff='fastfetch'
 alias neo='neo -f 144 -S 40'
+alias ns='nobara-sync --all'
+alias nsr='nobara-sync repair'
 
 list() {
   local eza_opts=(--group-directories-first --icons)
@@ -227,9 +229,8 @@ EOF
 # Shell integrations
 export EDITOR="nvim"
 export VISUAL="nvim"
-eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
-
-# terminal-wakatime setup
 export PATH="$HOME/.wakatime:$PATH"
 eval "$(terminal-wakatime init)"
+eval "$(fzf --zsh)"
+eval "$(zoxide init --cmd cd zsh)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
